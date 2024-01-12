@@ -1,15 +1,15 @@
 #!/system/bin/sh
 
-module_path_bcmdhd=/pcba/lib/modules/rkwifi/bcmdhd/bcmdhd.ko
-module_path_8188eu=/pcba/lib/modules/rtl8188eu/8188eu.ko
-module_path_8723bu=/pcba/lib/modules/rtl8723bu/8723bu.ko
-module_path_8723bs=/pcba/lib/modules/rtl8723bs/8723bs.ko
-module_path_8723cs=/pcba/lib/modules/rtl8723cs/8723cs.ko
-module_path_8723ds=/pcba/lib/modules/rtl8723ds/8723ds.ko
-module_path_8188fu=/pcba/lib/modules/rtl8188fu/8188fu.ko
-module_path_8822bs=/pcba/lib/modules/rtl8822bs/8822bs.ko
-module_path_8189es=/pcba/lib/modules/rtl8189es/8189es.ko
-module_path_8189fs=/pcba/lib/modules/rtl8189fs/8189fs.ko
+module_path_bcmdhd=/lib/modules/bcmdhd.ko
+module_path_8188eu=/lib/modules/8188eu.ko
+module_path_8723bu=/lib/modules/8723bu.ko
+module_path_8723bs=/lib/modules/8723bs.ko
+module_path_8723cs=/lib/modules/8723cs.ko
+module_path_8723ds=/lib/modules/8723ds.ko
+module_path_8188fu=/lib/modules/8188fu.ko
+module_path_8822bs=/lib/modules/8822bs.ko
+module_path_8189es=/lib/modules/8189es.ko
+module_path_8189fs=/lib/modules/8189fs.ko
 
 result_file=/data/scan_result.txt
 result_file2=/data/scan_result2.txt
