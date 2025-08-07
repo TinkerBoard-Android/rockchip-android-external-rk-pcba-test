@@ -1092,13 +1092,39 @@ int test_brcmtty()
     return ttytestResult;
 }
 
+#define VENDOR_PROTNAME_PROC_NODE "/proc/bluetooth/btport"
+#define DTS_PORT_NAME_MAXLEN    64
+
+void get_portname_fromdts(char *port_name)
+{
+    int fd = -1;
+    char buf[DTS_PORT_NAME_MAXLEN] = {0};
+	int len = 0;
+
+    fd = open(VENDOR_PROTNAME_PROC_NODE, O_RDONLY);
+    if (fd < 0)
+    {
+        printf("get_portname_fromdts : open(%s)  failed: %s (%d)",
+                VENDOR_PROTNAME_PROC_NODE, strerror(errno), errno);
+        return;
+    }
+    len = read(fd, &buf, DTS_PORT_NAME_MAXLEN);
+    if(len > 0 && buf[0] != 0x00)
+    {
+        printf("get bt port name form dts:%s", buf);
+        strncpy(port_name, buf, DTS_PORT_NAME_MAXLEN-1);
+    }
+    close(fd);
+}
+
 void ttytestThread()
 {
-    char ttyPort[30]={0};
+    char ttyPort[DTS_PORT_NAME_MAXLEN]={0};
     int i;
     system("echo 1 > /sys/class/rfkill/rfkill0/state");
     sleep(1);
     get_tty_conf("/pcba/bt_vendor.conf",ttyPort);
+    get_portname_fromdts(ttyPort);//if get prot name from dts ,use it
     if ((uart_fd = open(ttyPort, O_RDWR | O_NOCTTY | O_NONBLOCK)) == -1) {
         printf( "port could not be opened, error %d\n", errno);
     }
