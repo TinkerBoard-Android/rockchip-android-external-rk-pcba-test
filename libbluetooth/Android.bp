@@ -1,0 +1,19 @@
+cc_library_static {
+    name: "libbluetooth",
+    srcs: [
+        "bluetooth.c",
+        "sdp.c",
+        "hci.c",
+        "uuid.c",
+    ],
+    cflags: ["-O3"],
+
+    include_dirs: [
+        "bootable/recovery/pcba_core/libbluetooth/bluetooth",
+    ],
+
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+}
