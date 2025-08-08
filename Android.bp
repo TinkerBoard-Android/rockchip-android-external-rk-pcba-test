@@ -3,7 +3,7 @@ cc_library_static {
 
     defaults: [
         "librecovery_defaults",
-	"librecovery_utils_defaults"
+        "librecovery_utils_defaults"
     ],
 
     srcs: [
@@ -25,12 +25,17 @@ cc_library_static {
         "audiodev_test/alsa_mixer.c",
         "audiodev_test/tinyalsa/mixer.c",
         "audiodev_test/tinyalsa/pcm.c",
-	"audiodev_test/tinyalsa/snd_utils.c",
-	"audiodev_test/tinyalsa/pcm_hw.c",
-	"audiodev_test/tinyalsa/pcm_plugin.c",
+        "audiodev_test/tinyalsa/snd_utils.c",
+        "audiodev_test/tinyalsa/pcm_hw.c",
+        "audiodev_test/tinyalsa/pcm_plugin.c",
     ],
 
     local_include_dirs: ["audiodev_test/tinyalsa/include"],
+
+    include_dirs: [
+        "vendor/rockchip/modules/sensor_aidl/st",
+    ],
+
     shared_libs: [
         "android.hardware.health@2.0",
         "libbase",
@@ -53,8 +58,7 @@ cc_library_static {
         "librkutility",
         "librkupdate",
         "librkwifi-ctrl-static",
-	"librecovery_utils",
-
+        "librecovery_utils",
         // external dependencies
         "libhealthhalutils",
         "libfstab",
@@ -73,9 +77,9 @@ cc_binary {
         "audiodev_test/alsa_mixer.c",
         "audiodev_test/tinyalsa/mixer.c",
         "audiodev_test/tinyalsa/pcm.c",
-	"audiodev_test/tinyalsa/snd_utils.c",
-	"audiodev_test/tinyalsa/pcm_hw.c",
-	"audiodev_test/tinyalsa/pcm_plugin.c",
+        "audiodev_test/tinyalsa/snd_utils.c",
+        "audiodev_test/tinyalsa/pcm_hw.c",
+        "audiodev_test/tinyalsa/pcm_plugin.c",
     ],
     local_include_dirs: ["audiodev_test/tinyalsa/include"],
     shared_libs: [
