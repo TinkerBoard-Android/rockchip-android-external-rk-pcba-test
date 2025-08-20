@@ -32,10 +32,6 @@ cc_library_static {
 
     local_include_dirs: ["audiodev_test/tinyalsa/include"],
 
-    include_dirs: [
-        "vendor/rockchip/modules/sensor_aidl/st",
-    ],
-
     shared_libs: [
         "android.hardware.health@2.0",
         "libbase",
